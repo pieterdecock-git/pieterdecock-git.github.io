@@ -4,51 +4,128 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petfood Tycoon</title>
-<meta name="description" content="Petfood Tycoon: build your own pet food brand. Invent recipes in the lab, run the factory and grow into the biggest brand in the country.">
+<meta name="description" content="Petfood Tycoon: build your own pet food empire. Invent recipes in the lab, run the factory, open shops, sponsor famous animals and grow into the biggest brand in the country.">
+<meta property="og:title" content="Petfood Tycoon">
+<meta property="og:description" content="Build your own pet food empire. A cozy tycoon game for Android.">
+<meta property="og:image" content="https://pieterdecock-git.github.io/img/hero-site.webp">
 <link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #3d2c1e; --cream: #fff6e5; --orange: #f4a259; --green: #6bb36b; --paper: #fffaf0; }
+  :root { --ink: #3d2c1e; --ink-soft: #6b5340; --cream: #fff6e5; --paper: #fffaf0; --orange: #f4a259; --wood: #8a5a2b; --green: #6bb36b; --sky: #9ad4f2; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); line-height: 1.5; }
-  header { background: url(img/site.webp) center/cover; min-height: 62vh; display: flex; align-items: flex-end; }
-  .hero { width: 100%; padding: 32px 16px 28px; background: linear-gradient(transparent, rgba(61,44,30,.85)); color: #fff; text-align: center; }
-  .hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-  h1 { font-size: clamp(32px, 7vw, 56px); margin: 10px 0 4px; letter-spacing: .5px; }
-  .tag { font-size: clamp(16px, 3.5vw, 21px); margin: 0 0 18px; opacity: .95; }
-  .badge { display: inline-block; background: var(--green); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; box-shadow: 0 4px 0 #4e8f4e; }
-  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 48px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card { background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: 0 3px 0 #e7d6b8; }
-  .card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
-  .card div { padding: 12px 14px 16px; }
-  .card h2 { font-size: 18px; margin: 0 0 4px; }
-  .card p { margin: 0; font-size: 15px; }
-  footer { text-align: center; padding: 24px 16px 40px; font-size: 14px; }
-  footer a { color: var(--ink); margin: 0 8px; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.55; }
+  h1, h2, h3 { font-family: Fredoka, Nunito, system-ui, sans-serif; line-height: 1.15; margin: 0; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+  /* Hero: the real company site from the game */
+  .hero { position: relative; background: linear-gradient(#9ad4f2, #dff3fb); }
+  .hero img.scene { display: block; width: 100%; max-height: 78vh; object-fit: cover; object-position: center 40%; }
+  .hero .title { position: absolute; inset: auto 0 0; padding: 48px 16px 28px; text-align: center; color: #fff;
+    background: linear-gradient(transparent, rgba(40, 26, 14, .82)); }
+  .hero .logo { display: inline-flex; align-items: center; gap: 14px; }
+  .hero .logo img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+  .hero h1 { font-size: clamp(34px, 7vw, 64px); text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .hero p { font-size: clamp(16px, 2.6vw, 21px); margin: 8px auto 18px; max-width: 40ch; font-weight: 700; }
+  .badge { display: inline-block; background: var(--green); color: #fff; font-family: Fredoka, sans-serif; font-size: 18px;
+    padding: 12px 24px; border-radius: 999px; box-shadow: 0 4px 0 #4e8f4e; }
+
+  section { padding-block: 44px; }
+  .lead { text-align: center; max-width: 56ch; margin: 0 auto 26px; }
+  .lead h2 { font-size: clamp(26px, 4.5vw, 38px); margin-bottom: 8px; }
+  .lead p { margin: 0; color: var(--ink-soft); font-size: 17px; }
+
+  /* Building parade: the buildings you unlock */
+  .parade { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 8px 4px; }
+  .parade figure { margin: 0; text-align: center; flex: 0 1 150px; }
+  .parade img { height: clamp(110px, 16vw, 170px); width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 6px rgba(61,44,30,.18)); }
+  .parade figcaption { font-weight: 800; font-size: 14px; color: var(--ink-soft); }
+
+  /* Features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card { background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 4px 0 #e7d6b8; border: 2px solid #f0dfc0; }
+  .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .card div { padding: 14px 16px 18px; }
+  .card h3 { font-size: 21px; margin-bottom: 4px; }
+  .card p { margin: 0; color: var(--ink-soft); }
+
+  /* Sponsor animals */
+  .stars { background: linear-gradient(#fbe7c6, var(--cream)); }
+  .animals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .animal { background: var(--paper); border-radius: 20px; padding: 10px 10px 14px; text-align: center; box-shadow: 0 4px 0 #e7d6b8; }
+  .animal img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; border: 4px solid #e9b44c; }
+  .animal b { display: block; font-family: Fredoka, sans-serif; font-size: 19px; margin-top: 6px; }
+  .animal span { font-size: 14px; color: var(--ink-soft); }
+
+  .street img { width: 100%; border-radius: 22px; box-shadow: 0 6px 0 #e7d6b8; display: block; }
+  .langs { text-align: center; font-weight: 800; color: var(--ink-soft); margin-top: 18px; }
+
+  footer { background: var(--ink); color: #f6e3c0; text-align: center; padding: 28px 16px 40px; font-size: 15px; }
+  footer a { color: #fff; margin: 0 6px; }
 </style>
 </head>
 <body>
-<header>
-  <div class="hero">
-    <img src="img/icon.png" alt="">
-    <h1>Petfood Tycoon</h1>
-    <p class="tag">Build your own pet food brand and grow it into the biggest in the country.</p>
+
+<header class="hero">
+  <img class="scene" src="img/hero-site.webp" alt="The company site in Petfood Tycoon: office, lab, factories and warehouse">
+  <div class="title">
+    <div class="logo"><img src="img/icon.png" alt=""><h1>Petfood Tycoon</h1></div>
+    <p>Build your own pet food empire, from one small kibble line to the biggest brand in the country.</p>
     <span class="badge">Coming soon on Google Play</span>
   </div>
 </header>
+
 <main>
-  <div class="grid">
-    <div class="card"><img src="img/lab.webp" alt="The lab"><div><h2>🧪 Invent recipes</h2><p>Mix real ingredients for cats, dogs and rodents. Healthy, tasty and affordable?</p></div></div>
-    <div class="card"><img src="img/factory.webp" alt="The factory"><div><h2>🏭 Run the factory</h2><p>Kibble, cans, snacks and muesli: plan production and expand your lines.</p></div></div>
-    <div class="card"><img src="img/site.webp" alt="The company site"><div><h2>🏆 Grow your empire</h2><p>Open shops, sponsor famous animals, beat the competition and win the awards.</p></div></div>
-  </div>
+  <section class="wrap">
+    <div class="lead">
+      <h2>Grow your company, building by building</h2>
+      <p>Start with a tiny office and one factory hall. Expand into a headquarters with a glass tower, a lab with an observatory dome and a row of factories.</p>
+    </div>
+    <div class="parade">
+      <figure><img src="img/bld-office-3.webp" alt=""><figcaption>Headquarters</figcaption></figure>
+      <figure><img src="img/bld-lab-2.webp" alt=""><figcaption>Lab</figcaption></figure>
+      <figure><img src="img/bld-factory-dry-2.webp" alt=""><figcaption>Kibble factory</figcaption></figure>
+      <figure><img src="img/bld-factory-wet-2.webp" alt=""><figcaption>Wet food factory</figcaption></figure>
+      <figure><img src="img/bld-factory-snack-1.webp" alt=""><figcaption>Snack bakery</figcaption></figure>
+      <figure><img src="img/bld-warehouse-2.webp" alt=""><figcaption>Warehouse</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="grid">
+      <div class="card"><img src="img/lab.webp" alt="The lab"><div><h3>🧪 Invent recipes</h3><p>Mix real ingredients for cats, dogs and rodents. Make it healthy, tasty and affordable, and watch out for the vet's warnings.</p></div></div>
+      <div class="card"><img src="img/factory.webp" alt="The factory"><div><h3>🏭 Run the factory</h3><p>Kibble, cans, snacks and muesli. Plan production, hire a plant manager and upgrade your lines.</p></div></div>
+      <div class="card"><img src="img/office.webp" alt="The office"><div><h3>🏆 Win the awards</h3><p>Hire staff, beat your rivals' price wars, export abroad and take home the yearly pet food awards.</p></div></div>
+    </div>
+  </section>
+
+  <section class="stars">
+    <div class="wrap">
+      <div class="lead">
+        <h2>Sponsor famous animals</h2>
+        <p>Show cats, film dogs and internet rabbits want your brand on their collar. Pick the right star and the whole country knows your name.</p>
+      </div>
+      <div class="animals">
+        <div class="animal"><img src="img/animal-cat-pixel.webp" alt=""><b>Pixel</b><span>Bengal · 400,000 followers</span></div>
+        <div class="animal"><img src="img/animal-dog-nala.webp" alt=""><b>Nala</b><span>Golden Retriever · TV star</span></div>
+        <div class="animal"><img src="img/animal-rodent-flappie.webp" alt=""><b>Flappie</b><span>Lop rabbit · show champion</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap street">
+    <div class="lead">
+      <h2>Open your shops</h2>
+      <p>Sell through the pet shop, your own web shop and the supermarket. Every season brings Black Friday, Christmas and Animal Day.</p>
+    </div>
+    <img src="img/hero-street.webp" alt="The shopping street with the pet shop, web shop and supermarket">
+    <p class="langs">Play in English · Nederlands · Deutsch · Español</p>
+  </section>
 </main>
+
 <footer>
-  <a href="privacy.html">Privacy policy</a> ·
-  <a href="privacy.html#nl">Privacy (NL)</a> ·
-  <a href="privacy.html#de">Datenschutz (DE)</a> ·
-  <a href="privacy.html#es">Privacidad (ES)</a>
-  <p>© 2026 Petshop Tycoon · <a href="mailto:petshoptycoon@gmail.com">petshoptycoon@gmail.com</a></p>
+  <a href="privacy.html">Privacy policy</a> · <a href="privacy.html#nl">Privacy (NL)</a> · <a href="privacy.html#de">Datenschutz (DE)</a> · <a href="privacy.html#es">Privacidad (ES)</a>
+  <p>© 2026 Petshop Tycoon · Contact: petshoptycoon@gmail.com</p>
 </footer>
 </body>
 </html>

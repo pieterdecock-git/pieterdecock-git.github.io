@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pieterdecock-git.github.io/sitemap.xml
