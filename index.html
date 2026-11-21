@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petfood Tycoon</title>
+<meta name="description" content="Petfood Tycoon: build your own pet food brand. Invent recipes in the lab, run the factory and grow into the biggest brand in the country.">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { --ink: #3d2c1e; --cream: #fff6e5; --orange: #f4a259; --green: #6bb36b; --paper: #fffaf0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--cream); line-height: 1.5; }
+  header { background: url(img/site.webp) center/cover; min-height: 62vh; display: flex; align-items: flex-end; }
+  .hero { width: 100%; padding: 32px 16px 28px; background: linear-gradient(transparent, rgba(61,44,30,.85)); color: #fff; text-align: center; }
+  .hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  h1 { font-size: clamp(32px, 7vw, 56px); margin: 10px 0 4px; letter-spacing: .5px; }
+  .tag { font-size: clamp(16px, 3.5vw, 21px); margin: 0 0 18px; opacity: .95; }
+  .badge { display: inline-block; background: var(--green); color: #fff; padding: 12px 22px; border-radius: 999px; font-weight: 700; box-shadow: 0 4px 0 #4e8f4e; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 16px 48px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: 0 3px 0 #e7d6b8; }
+  .card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; }
+  .card div { padding: 12px 14px 16px; }
+  .card h2 { font-size: 18px; margin: 0 0 4px; }
+  .card p { margin: 0; font-size: 15px; }
+  footer { text-align: center; padding: 24px 16px 40px; font-size: 14px; }
+  footer a { color: var(--ink); margin: 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <img src="img/icon.png" alt="">
+    <h1>Petfood Tycoon</h1>
+    <p class="tag">Build your own pet food brand and grow it into the biggest in the country.</p>
+    <span class="badge">Coming soon on Google Play</span>
+  </div>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><img src="img/lab.webp" alt="The lab"><div><h2>🧪 Invent recipes</h2><p>Mix real ingredients for cats, dogs and rodents. Healthy, tasty and affordable?</p></div></div>
+    <div class="card"><img src="img/factory.webp" alt="The factory"><div><h2>🏭 Run the factory</h2><p>Kibble, cans, snacks and muesli: plan production and expand your lines.</p></div></div>
+    <div class="card"><img src="img/site.webp" alt="The company site"><div><h2>🏆 Grow your empire</h2><p>Open shops, sponsor famous animals, beat the competition and win the awards.</p></div></div>
+  </div>
+</main>
+<footer>
+  <a href="privacy.html">Privacy policy</a> ·
+  <a href="privacy.html#nl">Privacy (NL)</a> ·
+  <a href="privacy.html#de">Datenschutz (DE)</a> ·
+  <a href="privacy.html#es">Privacidad (ES)</a>
+  <p>© 2026 Petshop Tycoon · <a href="mailto:petshoptycoon@gmail.com">petshoptycoon@gmail.com</a></p>
+</footer>
+</body>
+</html>
